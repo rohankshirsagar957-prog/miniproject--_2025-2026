@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Students - Student Attendance System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2><span class="logo-icon">🎓</span> Attendance</h2>
+      </div>
+      <ul>
+        <li><a href="/dashboard.html"><span class="icon">📊</span> Dashboard</a></li>
+        <li><a href="/add-student.html"><span class="icon">➕</span> Add Student</a></li>
+        <li class="active"><a href="/students.html"><span class="icon">👥</span> View Students</a></li>
+        <li><a href="/attendance.html"><span class="icon">✅</span> Manual Attendance</a></li>
+        <li><a href="/face-recognition.html"><span class="icon">📸</span> Face Recognition</a></li>
+        <li><a href="/view-attendance.html"><span class="icon">📋</span> View Attendance</a></li>
+        <li><a href="#" id="logoutLink"><span class="icon">🚪</span> Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <h1>All Students</h1>
+        <div class="header-actions">
+          <div class="user-info">
+            <div class="user-avatar">A</div>
+            <span>Admin</span>
+          </div>
+          <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div id="message" class="message"></div>
+
+        <div class="table-container">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2>Student List</h2>
+            <button class="btn" onclick="window.location.href='/add-student.html'" style="width: auto; padding: 10px 20px;">+ Add New Student</button>
+          </div>
+
+          <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Loading students...</p>
+          </div>
+
+          <table id="studentsTable" style="display: none;">
+            <thead>
+              <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Email</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+            </tbody>
+          </table>
+
+          <div id="noData" style="display: none; text-align: center; padding: 40px; color: #7f8c8d;">
+            <p>No students found. Add your first student!</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/students.js"></script>
+</body>
+</html>

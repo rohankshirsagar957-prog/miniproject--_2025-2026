@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Attendance</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .student-item {
+      padding: 15px;
+      border: 2px solid #ddd;
+      margin: 10px 0;
+      border-radius: 8px;
+    }
+    .radio-option {
+      display: inline-block;
+      margin: 0 10px;
+      padding: 10px 20px;
+      border: 2px solid #ddd;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .radio-option input[type="radio"]:checked + span {
+      font-weight: bold;
+    }
+    .radio-option.present:has(input:checked) {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+    .radio-option.absent:has(input:checked) {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+    button {
+      padding: 15px 30px;
+      background: #6366f1;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #4f46e5;
+    }
+    .message {
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+      display: none;
+    }
+    .message.show {
+      display: block;
+    }
+    .message.success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .message.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 Test Attendance System</h1>
+  
+  <div id="message" class="message"></div>
+  
+  <div>
+    <label>Date: <input type="date" id="testDate"></label>
+  </div>
+  
+  <h2>Students:</h2>
+  <div id="studentsList"></div>
+  
+  <button onclick="testSubmit()">Submit Test Attendance</button>
+  
+  <div style="margin-top: 30px; padding: 20px; background: #f0f9ff; border-radius: 8px;">
+    <h3>Debug Info:</h3>
+    <pre id="debugInfo"></pre>
+  </div>
+
+  <script>
+    // Set today's date
+    document.getElementById('testDate').value = new Date().toISOString().split('T')[0];
+    
+    // Load students
+    async function loadStudents() {
+      try {
+        const response = await fetch('/api/students');
+        const data = await response.json();
+        
+        const list = document.getElementById('studentsList');
+        list.innerHTML = '';
+        
+        if (data.success && data.data.length > 0) {
+          data.data.forEach(student => {
+            const div = document.createElement('div');
+            div.className = 'student-item';
+            div.innerHTML = `
+              <strong>${student.name}</strong> (${student.roll_no})<br>
+              <label class="radio-option present">
+                <input type="radio" name="student_${student.id}" value="Present" data-student-id="${student.id}" checked>
+                <span>✓ Present</span>
+              </label>
+              <label class="radio-option absent">
+                <input type="radio" name="student_${student.id}" value="Absent" data-student-id="${student.id}">
+                <span>✗ Absent</span>
+              </label>
+            `;
+            list.appendChild(div);
+          });
+        } else {
+          list.innerHTML = '<p>No students found. Please add students first.</p>';
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showMessage('Failed to load students', 'error');
+      }
+    }
+    
+    async function testSubmit() {
+      const date = document.getElementById('testDate').value;
+      const checkedRadios = document.querySelectorAll('input[type="radio"]:checked');
+      const attendance = [];
+      
+      checkedRadios.forEach(radio => {
+        attendance.push({
+          student_id: parseInt(radio.getAttribute('data-student-id')),
+          status: radio.value
+        });
+      });
+      
+      const payload = { date, attendance };
+      
+      document.getElementById('debugInfo').textContent = JSON.stringify(payload, null, 2);
+      
+      try {
+        const response = await fetch('/api/attendance', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          showMessage('✅ Success! Attendance saved.', 'success');
+          document.getElementById('debugInfo').textContent += '\n\nResponse:\n' + JSON.stringify(result, null, 2);
+        } else {
+          showMessage('❌ Error: ' + result.message, 'error');
+        }
+      } catch (error) {
+        showMessage('❌ Network error: ' + error.message, 'error');
+      }
+    }
+    
+    function showMessage(text, type) {
+      const msg = document.getElementById('message');
+      msg.textContent = text;
+      msg.className = `message ${type} show`;
+      setTimeout(() => msg.classList.remove('show'), 5000);
+    }
+    
+    // Load students on page load
+    loadStudents();
+  </script>
+</body>
+</html>

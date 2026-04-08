@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Student Attendance System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2><span class="logo-icon">🎓</span> Attendance</h2>
+      </div>
+      <ul>
+        <li class="active"><a href="/dashboard.html"><span class="icon">📊</span> Dashboard</a></li>
+        <li><a href="/add-student.html"><span class="icon">➕</span> Add Student</a></li>
+        <li><a href="/students.html"><span class="icon">👥</span> View Students</a></li>
+        <li><a href="/attendance.html"><span class="icon">✅</span> Manual Attendance</a></li>
+        <li><a href="/face-recognition.html"><span class="icon">📸</span> Face Recognition</a></li>
+        <li><a href="/view-attendance.html"><span class="icon">📋</span> View Attendance</a></li>
+        <li><a href="#" id="logoutLink"><span class="icon">🚪</span> Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <h1>Dashboard</h1>
+        <div class="header-actions">
+          <div class="user-info">
+            <div class="user-avatar">A</div>
+            <span>Admin</span>
+          </div>
+          <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <h3>Total Students</h3>
+              <div class="stat-icon">👥</div>
+            </div>
+            <div class="number" id="totalStudents">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <h3>Today's Attendance</h3>
+              <div class="stat-icon">✅</div>
+            </div>
+            <div class="number" id="todayAttendance">0</div>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <h2 style="margin-bottom: 20px;">Quick Overview</h2>
+          <p style="color: #6b7280; line-height: 1.6;">Welcome to the Student Attendance Management System. Use the sidebar to navigate through different sections. This system supports both manual attendance marking and face recognition (Demo-2).</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

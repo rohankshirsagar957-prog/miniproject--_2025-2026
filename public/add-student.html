@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Student - Student Attendance System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2><span class="logo-icon">🎓</span> Attendance</h2>
+      </div>
+      <ul>
+        <li><a href="/dashboard.html"><span class="icon">📊</span> Dashboard</a></li>
+        <li class="active"><a href="/add-student.html"><span class="icon">➕</span> Add Student</a></li>
+        <li><a href="/students.html"><span class="icon">👥</span> View Students</a></li>
+        <li><a href="/attendance.html"><span class="icon">✅</span> Manual Attendance</a></li>
+        <li><a href="/face-recognition.html"><span class="icon">📸</span> Face Recognition</a></li>
+        <li><a href="/view-attendance.html"><span class="icon">📋</span> View Attendance</a></li>
+        <li><a href="#" id="logoutLink"><span class="icon">🚪</span> Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <h1>Add New Student</h1>
+        <div class="header-actions">
+          <div class="user-info">
+            <div class="user-avatar">A</div>
+            <span>Admin</span>
+          </div>
+          <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="form-container">
+          <div id="message" class="message"></div>
+          
+          <form id="addStudentForm">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" required placeholder="Enter student name">
+            </div>
+
+            <div class="form-group">
+              <label for="roll_no">Roll Number *</label>
+              <input type="text" id="roll_no" name="roll_no" required placeholder="Enter roll number">
+            </div>
+
+            <div class="form-group">
+              <label for="department">Department *</label>
+              <select id="department" name="department" required>
+                <option value="">Select Department</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Civil">Civil</option>
+                <option value="Electrical">Electrical</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required placeholder="Enter email address">
+            </div>
+
+            <button type="submit" class="btn">Add Student</button>
+            <button type="button" class="btn btn-secondary" onclick="window.location.href='/students.html'">View All Students</button>
+          </form>
+
+          <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Adding student...</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/add-student.js"></script>
+</body>
+</html>

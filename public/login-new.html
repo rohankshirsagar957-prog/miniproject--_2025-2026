@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Student Attendance System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+      <div class="auth-header">
+        <div class="logo">🎓</div>
+        <h2>Welcome Back</h2>
+        <p>Sign in to continue to your account</p>
+      </div>
+
+      <div id="message" class="message"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrapper">
+            <span class="input-icon">👤</span>
+            <input type="text" id="username" name="username" required placeholder="Enter your username">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password" name="password" required placeholder="Enter your password">
+            <button type="button" class="password-toggle" onclick="togglePassword('password')">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn">Sign In</button>
+      </form>
+
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Signing in...</p>
+      </div>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="/signup.html">Sign up</a>
+      </div>
+
+      <div style="margin-top: 20px; text-align: center; padding: 15px; background: #f0f9ff; border-radius: 10px; font-size: 13px; color: #0369a1;">
+        <strong>Demo Credentials:</strong> admin / admin123
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword(id) {
+      const input = document.getElementById(id);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const loading = document.getElementById('loading');
+      const form = document.getElementById('loginForm');
+      const message = document.getElementById('message');
+
+      loading.classList.add('show');
+      form.style.display = 'none';
+      message.classList.remove('show');
+
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          localStorage.setItem('isLoggedIn', 'true');
+          localStorage.setItem('username', username);
+          
+          message.textContent = 'Login successful! Redirecting...';
+          message.className = 'message success show';
+          
+          setTimeout(() => {
+            window.location.href = '/dashboard.html';
+          }, 1000);
+        } else {
+          message.textContent = data.message || 'Login failed';
+          message.className = 'message error show';
+          loading.classList.remove('show');
+          form.style.display = 'block';
+        }
+      } catch (error) {
+        console.error('Login error:', error);
+        message.textContent = 'Network error. Please try again.';
+        message.className = 'message error show';
+        loading.classList.remove('show');
+        form.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
